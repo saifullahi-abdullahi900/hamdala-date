@@ -1,0 +1,68 @@
+[
+  {
+    "id": "ajwa",
+    "name": "Ajwa Dates",
+    "category": "Premium",
+    "price": "₦8,500",
+    "unit": "500g",
+    "image": "date1.jpeg",
+    "description": "Rich, dark, and deeply flavourful. Sourced from Madinah — prized for their soft texture and health benefits. High in fiber, antioxidants, and natural energy.",
+    "features": ["Premium Quality", "Soft Texture", "Health Benefits"],
+    "whatsappLink": "https://wa.me/2348036284713?text=Hi%2C%20I%27d%20like%20to%20order%20Ajwa%20Dates"
+  },
+  {
+    "id": "medjool",
+    "name": "Medjool Dates",
+    "category": "Premium",
+    "price": "₦9,500",
+    "unit": "500g",
+    "image": "date2.jpeg",
+    "description": "Large, sweet, and luxuriously soft. Known as the 'king of dates' — perfect as a gift or daily indulgence. Excellent source of potassium and magnesium.",
+    "features": ["Large Size", "Sweet Flavor", "Gift Perfect"],
+    "whatsappLink": "https://wa.me/2348036284713?text=Hi%2C%20I%27d%20like%20to%20order%20Medjool%20Dates"
+  },
+  {
+    "id": "dry",
+    "name": "Dry Dates",
+    "category": "Everyday",
+    "price": "₦4,500",
+    "unit": "500g",
+    "image": "date3.jpeg",
+    "description": "Naturally dried, mildly sweet, and packed with fibre. Perfect for snacking, smoothies, or cooking. Rich in vitamins and minerals for daily health.",
+    "features": ["Natural Dried", "High Fiber", "Versatile Use"],
+    "whatsappLink": "https://wa.me/2348036284713?text=Hi%2C%20I%27d%20like%20to%20order%20Dry%20Dates"
+  },
+  {
+    "id": "premium-blend",
+    "name": "Premium Blend",
+    "category": "Blend",
+    "price": "₦7,500",
+    "unit": "500g",
+    "image": "date4.jpeg",
+    "description": "A carefully curated mix of our finest varieties. Perfect for those who love variety in every bite.",
+    "features": ["Mixed Varieties", "Quality Assured", "Variety Pack"],
+    "whatsappLink": "https://wa.me/2348036284713?text=Hi%2C%20I%27d%20like%20to%20order%20Premium%20Blend"
+  },
+  {
+    "id": "organic",
+    "name": "Organic Selection",
+    "category": "Organic",
+    "price": "₦10,000",
+    "unit": "500g",
+    "image": "date5.jpeg",
+    "description": "100% organic, no pesticides. Naturally sweet and packed with essential nutrients for your health.",
+    "features": ["100% Organic", "Pesticide Free", "Nutrient Rich"],
+    "whatsappLink": "https://wa.me/2348036284713?text=Hi%2C%20I%27d%20like%20to%20order%20Organic%20Selection"
+  },
+  {
+    "id": "royal",
+    "name": "Royal Collection",
+    "category": "Premium",
+    "price": "₦12,000",
+    "unit": "500g",
+    "image": "date6.jpeg",
+    "description": "Our most exclusive dates, hand-picked from premium farms. A luxurious gift for the most discerning taste.",
+    "features": ["Hand Picked", "Luxury Quality", "Gift Perfect"],
+    "whatsappLink": "https://wa.me/2348036284713?text=Hi%2C%20I%27d%20like%20to%20order%20Royal%20Collection"
+  }
+]

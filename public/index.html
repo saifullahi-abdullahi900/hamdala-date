@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Premium dates from Kiyawa, Jigawa. Same-day local delivery, nationwide shipping, and easy WhatsApp ordering for fresh, hand-packed date gifts.">
+  <meta name="keywords"
+    content="Kiyawa dates, premium dates Nigeria, buy dates Jigawa, Ajwa dates, Medjool dates, dry dates, WhatsApp order dates">
+  <title>Hamdala Date — Premium Dates from Kiyawa, Jigawa</title>
+  <link rel="icon" href="palm date.jpeg" type="image/jpeg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #FAF3E0;
+      --sand: #F0E4C3;
+      --gold: #C8902A;
+      --gold-light: #D4A373;
+      --brown-dark: #3E2723;
+      --brown-mid: #5D3A1A;
+      --brown-light: #8B5E3C;
+      --text: #2C1810;
+      --text-muted: #7A5C45;
+      --white: #FFFEF8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 5%;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(62, 39, 35, 0.08);
+      box-shadow: 0 2px 16px rgba(62, 39, 35, 0.05);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 400;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:not(.nav-cta):hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:not(.nav-cta).active {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .nav-links a:not(.nav-cta).active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      background: var(--brown-dark) !important;
+      color: var(--cream) !important;
+      padding: 9px 20px;
+      border-radius: 4px;
+      font-weight: 500 !important;
+      font-size: 0.875rem !important;
+      transition: background 0.2s !important;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--brown-mid) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--brown-dark);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--brown-dark);
+    }
+
+    .hero-bg-fallback {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, #6B3A1F 0%, #3E2723 55%, #1A0F0B 100%);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('date farm2.jpeg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0;
+      animation: heroFadeIn 1.2s ease 0.3s forwards;
+    }
+
+    /* dark overlay on top of the background */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(30, 15, 8, 0.55) 0%,
+          rgba(20, 10, 5, 0.45) 50%,
+          rgba(30, 15, 8, 0.70) 100%);
+    }
+
+    @keyframes heroFadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 24px;
+      width: min(100%, 680px);
+      animation: fadeUp 1s ease 0.5s both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 163, 115, 0.5);
+      padding: 6px 18px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(250, 243, 224, 0.78);
+      max-width: 420px;
+      margin: 0 auto 36px;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #B07A20;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(200, 144, 42, 0.35);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(250, 243, 224, 0.45);
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cream);
+      background: rgba(250, 243, 224, 0.1);
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--brown-dark);
+      color: rgba(250, 243, 224, 0.7);
+      display: flex;
+      justify-content: center;
+      gap: clamp(20px, 5vw, 60px);
+      padding: 16px 5%;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .trust-bar span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 80px 5%;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.7;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    /* ── PRODUCTS ── */
+    #products {
+      background: var(--white);
+    }
+
+    .products-header {
+      margin-bottom: 48px;
+    }
+
+    .filter-group {
+      margin-top: 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(200, 144, 42, 0.25);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--cream);
+      border: 1px solid rgba(62, 39, 35, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(62, 39, 35, 0.14);
+    }
+
+    .product-img-placeholder {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: var(--sand);
+      display: block;
+      position: relative;
+    }
+
+    .product-img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-placeholder img {
+      transform: scale(1.05);
+    }
+
+    .product-body {
+      padding: 22px 22px 26px;
+    }
+
+    .product-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-light);
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .product-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(62, 39, 35, 0.08);
+      padding-top: 16px;
+      margin-top: 6px;
+    }
+
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+
+    .product-price span {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 9px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-order:hover {
+      background: var(--brown-mid);
+      transform: translateY(-1px);
+    }
+
+    /* ── WHY US ── */
+    #why {
+      background: var(--cream);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .why-card {
+      background: var(--white);
+      border: 1px solid rgba(62, 39, 35, 0.08);
+      border-radius: 10px;
+      padding: 28px 24px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(62, 39, 35, 0.1);
+    }
+
+    .why-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .why-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 8px;
+    }
+
+    .why-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--brown-dark);
+      color: var(--cream);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-inner .section-title {
+      color: var(--cream);
+    }
+
+    .about-inner .section-label {
+      color: var(--gold-light);
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: rgba(250, 243, 224, 0.78);
+      line-height: 1.85;
+      margin-bottom: 18px;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(250, 243, 224, 0.12);
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(250, 243, 224, 0.5);
+      letter-spacing: 0.06em;
+    }
+
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 10px;
+      overflow: hidden;
+      display: block;
+      background: var(--sand);
+    }
+
+    .about-img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-section {
+      background: var(--cream);
+      padding: 80px 5%;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border: 1px solid rgba(62, 39, 35, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(62, 39, 35, 0.12);
+    }
+
+    .gallery-img-placeholder {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: var(--sand);
+      display: block;
+    }
+
+    .gallery-img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-card:hover .gallery-img-placeholder img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      padding: 22px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .gallery-caption h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--brown-dark);
+      margin-bottom: 10px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-section {
+      background: var(--white);
+      padding: 80px 5%;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid rgba(62, 39, 35, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(62, 39, 35, 0.12);
+    }
+
+    .testimonial-copy {
+      padding: 22px;
+      background: var(--cream);
+      color: var(--text-muted);
+      line-height: 1.75;
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      font-style: normal;
+    }
+
+    .testimonial-name {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600;
+      font-style: normal;
+      color: var(--brown-dark);
+      font-size: 0.875rem;
+    }
+
+    /* ── LEGAL ── */
+    .legal-section {
+      background: var(--cream);
+      padding: 80px 5%;
+    }
+
+    .legal-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .legal-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .legal-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      color: var(--brown-dark);
+    }
+
+    .legal-list {
+      margin-left: 20px;
+      margin-top: 8px;
+    }
+
+    /* ── ORDER CTA ── */
+    #order {
+      background: var(--sand);
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .cta-inner .section-title {
+      margin-bottom: 8px;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      padding: 16px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-top: 32px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1ebe5b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+    }
+
+    .whatsapp-icon {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+
+    .delivery-note {
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .delivery-tags {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .delivery-tag {
+      background: white;
+      border: 1px solid rgba(62, 39, 35, 0.12);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1A0F0B;
+      color: rgba(250, 243, 224, 0.55);
+      padding: 52px 5% 28px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+
+    .footer-logo img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(212, 163, 115, 0.4);
+    }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      color: rgba(250, 243, 224, 0.5);
+    }
+
+    .footer-contact a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .footer-contact a:hover {
+      color: var(--cream);
+    }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(250, 243, 224, 0.3);
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: rgba(250, 243, 224, 0.5);
+      text-decoration: none;
+      font-size: 0.875rem;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--cream);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(250, 243, 224, 0.08);
+      padding-top: 20px;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ── FLOATING WHATSAPP ── */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: #25D366;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: waPulse 3s ease infinite;
+    }
+
+    @keyframes waPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 4px 32px rgba(37, 211, 102, 0.65);
+      }
+    }
+
+    .float-wa:hover {
+      transform: scale(1.08);
+    }
+
+    .float-wa svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    /* ── BACK TO TOP ── */
+    #backToTop {
+      display: none;
+      position: fixed;
+      bottom: 88px;
+      right: 24px;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 200;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 2px 10px rgba(200, 144, 42, 0.3);
+    }
+
+    #backToTop:hover {
+      background: #b07a20;
+      transform: translateY(-2px);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 14px 4%;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 20px 5%;
+        border-bottom: 1px solid rgba(62, 39, 35, 0.1);
+        gap: 16px;
+        box-shadow: 0 8px 24px rgba(62, 39, 35, 0.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+        z-index: 110;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 60px 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 8vw, 3rem);
+      }
+
+      .hero p {
+        max-width: 100%;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .about-img-placeholder {
+        aspect-ratio: 16/9;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-stats {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .float-wa {
+        bottom: 16px;
+        right: 16px;
+        width: 50px;
+        height: 50px;
+      }
+
+      #backToTop {
+        bottom: 76px;
+        right: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <img src="palm date.jpeg" alt="Hamdala Date logo">
+      Hamdala Date
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#products">Products</a>
+      <a href="#why">Why Us</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#about">About</a>
+      <a href="order.html" class="nav-cta">Order Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-fallback"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Trusted by 500+ customers across Nigeria</div>
+      <h1>Premium Dates,<br><em>Naturally Pure</em></h1>
+      <p>Sourced from our Kiyawa farm hub and delivered fresh. Same-day delivery in Kiyawa, Jigawa, with nationwide
+        shipping available.</p>
+      <div class="hero-buttons">
+        <a href="order.html" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          Order Now
+        </a>
+        <a href="#products" class="btn-outline">See Our Products</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <span>✓ 100% Natural</span>
+    <span>✓ Same-day delivery in Kiyawa, Jigawa</span>
+    <span>✓ Nationwide shipping in 2–4 days</span>
+    <span>✓ Pay on delivery available in selected cities</span>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="products-header reveal">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our Date Collection</h2>
+      <p class="section-sub">Every variety hand-selected for quality, freshness, and flavour.</p>
+      <div class="filter-group">
+        <button onclick="filterProducts('all', this)" class="filter-btn active">All</button>
+        <button onclick="filterProducts('Premium', this)" class="filter-btn">Premium</button>
+        <button onclick="filterProducts('Organic', this)" class="filter-btn">Organic</button>
+        <button onclick="filterProducts('Blend', this)" class="filter-btn">Blends</button>
+        <button onclick="filterProducts('Everyday', this)" class="filter-btn">Everyday</button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Products loaded dynamically -->
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <p class="section-label reveal">Why Choose Us</p>
+    <h2 class="section-title reveal reveal-delay-1">Quality You Can Taste</h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🌱</span>
+        <div class="why-title">Naturally Sourced</div>
+        <p class="why-desc">We work directly with trusted farms in Saudi Arabia and North Africa — no middlemen, no
+          compromise on quality.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">🚚</span>
+        <div class="why-title">Fast Delivery</div>
+        <p class="why-desc">Same-day delivery in Kiyawa and nearby Jigawa towns. Nationwide shipping in 2–4 business
+          days, carefully packed for freshness.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-icon">📦</span>
+        <div class="why-title">Secure Packaging</div>
+        <p class="why-desc">Every order is vacuum-sealed and hygienically packed so your dates arrive in perfect
+          condition every time.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <span class="why-icon">💬</span>
+        <div class="why-title">Easy WhatsApp Orders</div>
+        <p class="why-desc">No complicated checkout. Just message us on WhatsApp, confirm your order, pay, and we handle
+          the rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery-section">
+    <p class="section-label reveal">Premium Selection</p>
+    <h2 class="section-title reveal reveal-delay-1">Real Dates, Real Moments</h2>
+    <div class="gallery-grid">
+      <article class="gallery-card reveal">
+        <div class="gallery-img-placeholder">
+          <img src="date farm.jpeg" alt="Date farm view" loading="lazy">
+        </div>
+        <div class="gallery-caption">
+          <h3>From Farm to Table</h3>
+          <p>Fresh dates are carefully harvested and packed at our Kiyawa hub, so you get premium flavour with every
+            order.</p>
+        </div>
+      </article>
+      <article class="gallery-card reveal reveal-delay-1">
+        <div class="gallery-img-placeholder">
+          <img src="palm date.jpeg" alt="Packed dates" loading="lazy">
+        </div>
+        <div class="gallery-caption">
+          <h3>Hand-Packed Fresh</h3>
+          <p>Each box is sealed in hygienic packaging and prepared for fast delivery, whether local or nationwide.</p>
+        </div>
+      </article>
+      <article class="gallery-card reveal reveal-delay-2">
+        <div class="gallery-img-placeholder">
+          <img src="date6.jpeg" alt="Premium dates" loading="lazy">
+        </div>
+        <div class="gallery-caption">
+          <h3>Gift-Ready Dates</h3>
+          <p>Perfect for gifting, Ramadan, or everyday snacking — our premium varieties are ready to brighten every
+            table.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonial-section">
+    <p class="section-label reveal">Customer Reviews</p>
+    <h2 class="section-title reveal reveal-delay-1">What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <article class="testimonial-card reveal">
+        <div class="gallery-img-placeholder">
+          <img src="date2.jpeg" alt="Medjool dates review" loading="lazy">
+        </div>
+        <div class="testimonial-copy">
+          <div class="testimonial-stars">★★★★★</div>
+          "The Ajwa dates are delicious and still soft after delivery. The packaging was secure and the WhatsApp order
+          was easy."
+          <span class="testimonial-name">— Adeola, Kiyawa</span>
+        </div>
+      </article>
+      <article class="testimonial-card reveal reveal-delay-1">
+        <div class="gallery-img-placeholder">
+          <img src="date4.jpeg" alt="Premium dates review" loading="lazy">
+        </div>
+        <div class="testimonial-copy">
+          <div class="testimonial-stars">★★★★★</div>
+          "Fast response on WhatsApp and the delivery arrived on the same day. Perfect for my Ramadan gift order."
+          <span class="testimonial-name">— Fatima, Dutse</span>
+        </div>
+      </article>
+      <article class="testimonial-card reveal reveal-delay-2">
+        <div class="gallery-img-placeholder">
+          <img src="date5.jpeg" alt="Organic dates review" loading="lazy">
+        </div>
+        <div class="testimonial-copy">
+          <div class="testimonial-stars">★★★★★</div>
+          "The organic selection was sweet, fresh, and well packaged. Customer service guided me through available
+          sizes."
+          <span class="testimonial-name">— Chike, Kano</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="reveal">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Rooted in Taste,<br>Built on Trust</h2>
+        <p class="about-text">Hamdala Date started with a simple belief — that every Nigerian family deserves access to
+          premium quality dates at fair prices. We bridge the gap between top-tier farms and your table.</p>
+        <p class="about-text">Since 2020, we've served customers across the North and beyond from our Kiyawa hub in
+          Jigawa. We take pride in every pack we hand-pack and deliver.</p>
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Happy customers</div>
+          </div>
+          <div>
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Years in business</div>
+          </div>
+          <div>
+            <div class="stat-num">6</div>
+            <div class="stat-label">Premium varieties</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-block reveal reveal-delay-2">
+        <div class="about-img-placeholder">
+          <img src="date farm.jpeg" alt="Hamdala Date date farm">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY POLICY -->
+  <section id="privacy" class="legal-section">
+    <div class="legal-inner">
+      <p class="section-label">Legal</p>
+      <h2 class="section-title">Privacy Policy</h2>
+      <div class="legal-text">
+        <h3 class="legal-heading">Information We Collect</h3>
+        <p>When you place an order with Hamdala Date via WhatsApp, we collect your name, phone number, delivery
+          address, and order details. This information is used solely to process and deliver your order.</p>
+        <h3 class="legal-heading">How We Use Your Information</h3>
+        <p>Your information is used to:</p>
+        <ul class="legal-list">
+          <li>Process and fulfill your orders</li>
+          <li>Provide customer support via WhatsApp</li>
+          <li>Send delivery updates</li>
+          <li>Improve our service quality</li>
+        </ul>
+        <h3 class="legal-heading">Data Security</h3>
+        <p>We take your privacy seriously and maintain appropriate security measures to protect your personal
+          information from unauthorized access, alteration, or disclosure.</p>
+        <h3 class="legal-heading">Contact Us</h3>
+        <p>If you have any questions about this Privacy Policy, please contact us on WhatsApp at +234 803 628 4713.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMS OF SERVICE -->
+  <section id="terms" class="legal-section" style="padding-top:0;">
+    <div class="legal-inner">
+      <p class="section-label">Legal</p>
+      <h2 class="section-title">Terms of Service</h2>
+      <div class="legal-text">
+        <h3 class="legal-heading">Product Quality</h3>
+        <p>All dates sold by Hamdala Date are natural, carefully sourced, and quality-checked. We guarantee that every
+          product meets our high standards.</p>
+        <h3 class="legal-heading">Ordering & Payment</h3>
+        <p>All orders are placed via WhatsApp. Payment is required before dispatch. We accept bank transfers and other
+          agreed payment methods.</p>
+        <h3 class="legal-heading">Delivery</h3>
+        <p>Same-day delivery in Kiyawa. Nationwide delivery within 2–4 business days. Delivery charges vary by location
+          and will be quoted before payment.</p>
+        <h3 class="legal-heading">Returns & Refunds</h3>
+        <p>If you receive damaged or unsatisfactory products, contact us within 24 hours via WhatsApp with photos. We
+          will arrange replacement or refund.</p>
+        <h3 class="legal-heading">Contact</h3>
+        <p>For questions about these terms, contact us on WhatsApp at +234 803 628 4713.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHATSAPP CTA -->
+  <section id="order">
+    <div class="cta-inner">
+      <p class="section-label">Place Your Order</p>
+      <h2 class="section-title">Ready to Order?</h2>
+      <p class="section-sub" style="margin:0 auto;">It takes less than 2 minutes. Fill the order form on the next page
+        and we’ll prepare your request for quick WhatsApp confirmation.</p>
+      <a href="order.html" class="whatsapp-btn">
+        <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Fill Order Form
+      </a>
+      <p class="delivery-note">Local same-day delivery in Kiyawa, Jigawa. Nationwide shipping in 2–4 days.</p>
+      <div class="delivery-tags">
+        <span class="delivery-tag">Kiyawa</span>
+        <span class="delivery-tag">Dutse</span>
+        <span class="delivery-tag">Gumel</span>
+        <span class="delivery-tag">Kano</span>
+        <span class="delivery-tag">Kaduna</span>
+        <span class="delivery-tag">All States</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <img src="palm date.jpeg" alt="Hamdala Date">
+          Hamdala Date
+        </div>
+        <p class="footer-tagline">Premium quality dates, delivered fresh across Nigeria. Natural, honest, delicious.</p>
+        <div class="footer-contact">
+          <a href="https://wa.me/2348036284713" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            +234 8036284713
+          </a>
+          <a href="https://instagram.com/goldenpalmng" target="_blank">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            @goldenpalmng
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="#products">Ajwa Dates</a>
+        <a href="#products">Medjool Dates</a>
+        <a href="#products">Dry Dates</a>
+        <a href="order.html">Gift Packs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">Our Story</a>
+        <a href="#why">Why Us</a>
+        <a href="order.html">Order Now</a>
+        <a href="https://wa.me/2348036284713" target="_blank">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hamdala Date. All rights reserved.</span>
+      <span>Kiyawa LGA, Jigawa State, Nigeria 🇳🇬</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/2348036284713?text=Hi%20Golden%20Palm%2C%20I'd%20like%20to%20place%20an%20order"
+    target="_blank" class="float-wa" title="Order on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Back to top
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTopBtn.style.display = window.pageYOffset > 400 ? 'block' : 'none';
+    });
+    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Active nav
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+    function updateActive() {
+      const scrollY = window.scrollY + 100;
+      sections.forEach(section => {
+        if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
+          navItems.forEach(item => item.classList.remove('active'));
+          const link = document.querySelector(`.nav-links a[href="#${section.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', updateActive);
+    updateActive();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Products
+    let allProducts = [];
+
+    async function loadProducts() {
+      try {
+        const response = await fetch('products.json');
+        allProducts = await response.json();
+        renderProducts(allProducts);
+      } catch (error) {
+        renderFallbackProducts();
+      }
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = '';
+      products.forEach((product, i) => {
+        const card = document.createElement('div');
+        card.className = `product-card reveal${i % 3 === 1 ? ' reveal-delay-1' : i % 3 === 2 ? ' reveal-delay-2' : ''}`;
+        card.innerHTML = `
+          <div class="product-img-placeholder">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+          </div>
+          <div class="product-body">
+            <span class="product-badge">${product.category}</span>
+            <div class="product-name">${product.name}</div>
+            <p class="product-desc">${product.description}</p>
+            <div class="product-meta">Pack: ${product.unit} &nbsp;•&nbsp; Delivery: 1–2 days</div>
+            <div class="product-meta">${(product.features || []).join(' &nbsp;•&nbsp; ')}</div>
+            <div class="product-footer">
+              <div class="product-price">${product.price} <span>/ ${product.unit}</span></div>
+              <a href="order.html?item=${encodeURIComponent(product.name)}" class="btn-order">Order ↗</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+        // trigger observer
+        observer.observe(card);
+      });
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filtered = category === 'all' ? allProducts : allProducts.filter(p => p.category === category);
+      renderProducts(filtered);
+    }
+
+    function renderFallbackProducts() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = `<p style="color:var(--text-muted);padding:20px;">Unable to load products. Please refresh the page.</p>`;
+    }
+
+    loadProducts();
+  </script>
+
+</body>
+
+</html>

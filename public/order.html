@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Order premium dates from Hamdala Date. Provide your name, phone, email, and delivery address on a dedicated order page.">
+    <title>Order Hamdala Date</title>
+    <style>
+        :root {
+            --cream: #FAF3E0;
+            --sand: #F0E4C3;
+            --gold: #C8902A;
+            --gold-light: #D4A373;
+            --brown-dark: #3E2723;
+            --brown-mid: #5D3A1A;
+            --text: #2C1810;
+            --text-muted: #5D4735;
+            --white: #FFFEF8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(180deg, #faf3e0 0%, #f6e7c2 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            padding: 22px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid rgba(62, 39, 35, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold-light);
+        }
+
+        .hero {
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 42px 5% 10px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 5vw, 4.6rem);
+            color: var(--brown-dark);
+            margin-bottom: 14px;
+            line-height: 1.05;
+        }
+
+        .hero-sub {
+            max-width: 720px;
+            font-size: 1rem;
+            color: #574234;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            position: relative;
+          
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(62, 39, 35, 0.08);
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(62, 39, 35, 0.08);
+            max-width: 760px;
+            margin: 0 auto 60px;
+        
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--brown-dark);
+            font-size: 0.95rem;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid rgba(62, 39, 35, 0.15);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 0.96rem;
+            color: var(--text);
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(200, 144, 42, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .input-row>div:last-child {
+            min-width: 180px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .btn-primary,
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            padding: 14px 26px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #b27a21;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--brown-dark);
+            border: 1px solid rgba(62, 39, 35, 0.15);
+        }
+
+        .btn-outline:hover {
+            background: rgba(248, 236, 205, 0.7);
+        }
+
+        .notice {
+            margin-top: 26px;
+            font-size: 0.94rem;
+            color: var(--text-muted);
+        }
+
+        .back-link {
+            margin-top: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--brown-dark);
+            font-weight: 600;
+        }
+
+        .error-message {
+            display: none;
+            color: #9b2c2c;
+            background: rgba(155, 44, 44, 0.08);
+            border: 1px solid rgba(155, 44, 44, 0.16);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-top: 20px;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        @media (max-width: 720px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+
+            .card {
+                padding: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="index.html">
+            <img src="palm date.jpeg" alt="Hamdala Date logo">
+            Hamdala Date
+        </a>
+        <a class="btn-outline" href="index.html">Back to Home</a>
+    </header>
+
+    <main class="hero">
+        <h1 class="hero-title">Ready to place your order?</h1>
+        <p class="hero-sub">Tell us your details and order request. We’ll open WhatsApp with your order summary so you
+            can confirm quickly.</p>
+
+        <div class="card">
+            <form id="orderForm" class="form-grid">
+                <div>
+                    <label for="productInput">Product or pack</label>
+                    <input type="text" id="productInput" name="product" placeholder="e.g. Ajwa Dates, 2 boxes" required>
+                </div>
+
+                <div class="input-row">
+                    <div>
+                        <label for="nameInput">Your name</label>
+                        <input type="text" id="nameInput" name="name" placeholder="Full name" required>
+                    </div>
+                    <div>
+                        <label for="phoneInput">Phone number</label>
+                        <input type="tel" id="phoneInput" name="phone" placeholder="e.g. +234 803 628 4713" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="emailInput">Email address</label>
+                    <input type="email" id="emailInput" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div>
+                    <label for="addressInput">Delivery address</label>
+                    <textarea id="addressInput" name="address" placeholder="Your full delivery address"
+                        required></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">Submit order via WhatsApp</button>
+                    <button type="button" class="btn-outline" id="clearButton">Clear form</button>
+                </div>
+
+                <p class="notice">After submission, WhatsApp will open with your order summary. You can review before
+                    sending.</p>
+                <div class="error-message" id="errorMessage">Please fill in all required fields before continuing.</div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const orderForm = document.getElementById('orderForm');
+        const productInput = document.getElementById('productInput');
+        const nameInput = document.getElementById('nameInput');
+        const phoneInput = document.getElementById('phoneInput');
+        const emailInput = document.getElementById('emailInput');
+        const addressInput = document.getElementById('addressInput');
+        const errorMessage = document.getElementById('errorMessage');
+        const clearButton = document.getElementById('clearButton');
+        const submitButton = document.querySelector('.btn-primary');
+
+
+
+        let userInfo = {
+            name: '',
+            email: ''
+        };
+        function placeOrder() {
+            userInfo.name = nameInput.value.trim();
+            userInfo.email = emailInput.value.trim();
+            localStorage.setItem('hamdalaDateUserInfo', JSON.stringify(userInfo));
+
+            console.log('Sending customer info:', userInfo);
+            return fetch('/place-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userInfo)
+            })
+                .then(res => {
+                    console.log('Response status:', res.status);
+                    return res.json().then(data => {
+                        if (!res.ok || !data.success) {
+                            throw new Error(data.message || 'Unable to save order info');
+                        }
+
+                        return data;
+                    });
+                })
+                .then(data => {
+                    console.log('Customer info saved successfully:', data);
+                    const emailNote = data.notificationEmailSent
+                        ? ' A notification email has been sent.'
+                        : ' Notification email is not available right now.';
+                    alert(`Your email has been saved!${emailNote} WhatsApp will now open.`);
+                })
+                .catch(err => {
+                    console.error('Error saving customer info:', err);
+                    alert('Error saving your email, but WhatsApp will still open.');
+                });
+        }
+
+        function getQueryParam(name) {
+            return new URLSearchParams(window.location.search).get(name) || '';
+        }
+
+        const itemValue = getQueryParam('item');
+        if (itemValue) {
+            productInput.value = decodeURIComponent(itemValue);
+        }
+
+        orderForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorMessage.classList.remove('visible');
+            submitButton.disabled = true;
+
+            const product = productInput.value.trim();
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const email = emailInput.value.trim();
+            const address = addressInput.value.trim();
+
+            if (!product || !name || !phone || !email || !address) {
+                errorMessage.classList.add('visible');
+                submitButton.disabled = false;
+                return;
+            }
+
+            await placeOrder();
+
+            const message = `Hi Hamdala Date, I would like to place an order.%0A%0AProduct or pack: ${encodeURIComponent(product)}%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AEmail: ${encodeURIComponent(email)}%0AAddress: ${encodeURIComponent(address)}`;
+            const whatsappUrl = `https://wa.me/2348036284713?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            submitButton.disabled = false;
+        });
+
+        clearButton.addEventListener('click', () => {
+            orderForm.reset();
+            errorMessage.classList.remove('visible');
+            if (itemValue) productInput.value = decodeURIComponent(itemValue);
+        });
+
+
+    </script>
+</body>
+
+</html>
