@@ -10,6 +10,10 @@ const { body, matchedData, validationResult } = require("express-validator");
 dotenv.config();
 
 const app = express();
+// Enable trusting reverse proxies (Heroku, AWS, Nginx, Cloudflare, etc.)
+// This is critical for express-rate-limit to retrieve the real client IP.
+app.set("trust proxy", 1);
+
 const PORT = process.env.PORT || 5000;
 const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
 const generalLimiter = rateLimit({
